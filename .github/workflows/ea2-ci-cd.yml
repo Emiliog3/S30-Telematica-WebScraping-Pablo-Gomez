@@ -46,6 +46,25 @@ jobs:
           test -s ea2/sitio/index.html
           test -s ea2/sitio/resultado.json
           test -s ea2/sitio/resultado.csv
+      # Lectura: reconstruimos EA3 cuando forma parte del repositorio.
+      # Funcion: no sustituir su sitio al publicar una actualizacion de EA2.
+      - name: Conservar aplicacion EA3 en la publicacion
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          if [ -f ea3/requirements.txt ]; then
+            python -m venv "$RUNNER_TEMP/entorno-ea3"
+            "$RUNNER_TEMP/entorno-ea3/bin/python" -m pip install --no-index --find-links ea3/paquetes_offline -r ea3/requirements.txt
+            "$RUNNER_TEMP/entorno-ea3/bin/python" -m unittest discover -s ea3/tests -v
+            (
+              cd ea3
+              "$RUNNER_TEMP/entorno-ea3/bin/python" -m src.construccion --salida dist
+              "$RUNNER_TEMP/entorno-ea3/bin/python" scripts/smoke_test.py
+            )
+            mkdir -p ea2/sitio/ea3
+            cp -a ea3/dist/. ea2/sitio/ea3/
+            test -s ea2/sitio/ea3/index.html
+          fi
+
       - name: Preparar archivo de GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -53,6 +72,9 @@ jobs:
           path: ea2/sitio
 
   desplegar:
+    concurrency:
+      group: pages-academicas-compartidas
+      cancel-in-progress: false
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: probar-y-construir
     runs-on: ubuntu-latest

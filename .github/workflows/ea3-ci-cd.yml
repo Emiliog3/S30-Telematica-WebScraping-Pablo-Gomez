@@ -1,0 +1,128 @@
+# Lectura: este nombre identifica la ejecución en la pestaña Actions.
+# Función: permite distinguir EA3 de los flujos previos de otras actividades.
+name: EA3 - calidad, construccion y despliegue web
+
+# Lectura: on define los eventos que activan el pipeline automáticamente.
+# Función: en pull requests comprobamos el código; en main se prueba y publica.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ea3/**'
+      - '.github/workflows/ea3-ci-cd.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ea3/**'
+      - '.github/workflows/ea3-ci-cd.yml'
+  workflow_dispatch:
+
+# Lectura: env establece la misma versión de Python para todos los trabajos.
+# Función: el control de versiones de runtime facilita reproducir los resultados.
+env:
+  PYTHON_VERSION: '3.12'
+
+# Lectura: de forma predeterminada, el token solo puede leer el repositorio.
+# Función: limitamos los permisos de escritura a la etapa estricta de despliegue.
+permissions:
+  contents: read
+
+# Lectura: agrupamos las publicaciones de EA3 sin cancelar una ya iniciada.
+# Función: evitamos que dos despliegues de este flujo se crucen.
+concurrency:
+  group: ea3-pages
+  cancel-in-progress: false
+
+jobs:
+  # Lectura: quality reúne las verificaciones que deben aprobar antes de construir.
+  # Función: una falla de sintaxis o pruebas bloquea la publicación.
+  calidad:
+    name: Validar codigo y ejecutar 24 pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recuperar archivos del repositorio
+        uses: actions/checkout@v6
+      - name: Preparar interprete Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Instalar dependencias del analisis
+        run: python -m pip install --no-index --disable-pip-version-check --find-links ea3/paquetes_offline -r ea3/requirements.txt
+      - name: Comprobar sintaxis de modulos y pruebas
+        run: python -m compileall -q ea3/src ea3/tests ea3/scripts
+      - name: Ejecutar pruebas unitarias y registrar resultados
+        run: python -m unittest discover -s ea3/tests -v
+
+  # Lectura: construir depende de calidad, por lo que no arranca si alguna prueba falla.
+  # Función: prepara exactamente la carpeta que después recibirá GitHub Pages.
+  construir:
+    name: Construir y verificar la aplicacion web
+    needs: calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recuperar codigo validado
+        uses: actions/checkout@v6
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Instalar biblioteca BeautifulSoup
+        run: python -m pip install --no-index --disable-pip-version-check --find-links ea3/paquetes_offline -r ea3/requirements.txt
+      - name: Generar archivos HTML, CSS, JavaScript, CSV y JSON
+        working-directory: ea3
+        run: python -m src.construccion --salida dist
+      - name: Comprobar las respuestas HTTP en un servidor local
+        working-directory: ea3
+        run: python scripts/smoke_test.py
+      - name: Guardar archivos y soportes como artefacto de la ejecucion
+        uses: actions/upload-artifact@v4
+        with:
+          name: ea3-aplicacion-validada
+          path: ea3/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      # Lectura: reconstruimos el tablero de la evidencia anterior.
+      # Funcion: conservar EA2 disponible en su direccion original.
+      - name: Preparar publicacion conjunta de EA2 y EA3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          python -m venv "$RUNNER_TEMP/entorno-ea2"
+          "$RUNNER_TEMP/entorno-ea2/bin/python" -m pip install -r ea2/requirements.txt
+          "$RUNNER_TEMP/entorno-ea2/bin/python" ea2/src/analizador.py --html ea2/datos/snapshot_ea1.html --salida ea2/sitio
+          mkdir -p pages-publicacion/ea3
+          cp -a ea2/sitio/. pages-publicacion/
+          cp -a ea3/dist/. pages-publicacion/ea3/
+          test -s pages-publicacion/index.html
+          test -s pages-publicacion/ea3/index.html
+          touch pages-publicacion/.nojekyll
+
+      - name: Empaquetar el contenido que publicara GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-publicacion
+
+  # Lectura: el desplegar solo se inicia desde main después de dos trabajos aprobados.
+  # Función: una rama de desarrollo nunca publica directamente la aplicación pública.
+  desplegar:
+    concurrency:
+      group: pages-academicas-compartidas
+      cancel-in-progress: false
+    name: Desplegar en el alojamiento GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [calidad, construir]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - name: Publicar artefacto comprobado en GitHub Pages
+        id: publicacion
+        uses: actions/deploy-pages@v4

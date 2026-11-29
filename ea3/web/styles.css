@@ -1,0 +1,126 @@
+/* La hoja de estilos organiza una interfaz legible, adaptable y sin dependencias externas.
+   Cada sección lleva un comentario funcional para poder explicarla desde VS Code. */
+:root{--azul:#102e45;--azul-noche:#0b2337;--menta:#77dbc8;--turquesa:#119c9d;--ambar:#f6c979;--tinta:#1b3445;--gris:#6a7b87;--fondo:#f5f8fa;--borde:#dce6eb;--sombra:0 12px 35px rgba(15,39,60,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:white;color:var(--tinta);font-family:Inter,Arial,"Segoe UI",sans-serif;line-height:1.56}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ebae4a;outline-offset:4px}
+.contenedor{max-width:1190px;margin:0 auto;padding-left:30px;padding-right:30px}
+.skip-link{position:absolute;top:-80px;left:10px;padding:10px 18px;background:#fff;color:#000;z-index:100}
+.skip-link:focus{top:10px}
+/* La franja identifica programa y actividad sin competir con el contenido central. */
+.cinta-superior{height:39px;background:#092138;color:#b3d0dd;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(30px,calc((100vw - 1130px)/2));font-size:10px;letter-spacing:1.6px;font-weight:750}
+.cinta-superior span span{margin:0 6px;color:var(--menta)}
+/* La cabecera comunica claramente el propósito del proyecto y su carácter académico. */
+.cabecera{background:linear-gradient(125deg,#123a53 0%,#113147 51%,#0c263d 100%);color:white;min-height:505px;position:relative;overflow:hidden}
+.cabecera__contenido{max-width:1190px;padding:28px 30px 30px;margin:0 auto;position:relative;z-index:2}
+.marca{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:2px;font-weight:700}
+.marca__simbolo{width:34px;height:34px;display:grid;place-items:center;background:#62bdb2;color:#09283b;border-radius:9px;font-size:25px}
+.estado{position:absolute;right:30px;top:39px;font-size:12px;color:#d3eee6}
+.estado__punto{display:inline-block;width:8px;height:8px;border-radius:100%;background:#74e4c1;box-shadow:0 0 0 5px #74e4c122;margin-right:8px}
+.eyebrow{font-size:11px;letter-spacing:2.1px;font-weight:800;color:var(--menta);margin:65px 0 12px}
+.cabecera h1{max-width:780px;font-size:clamp(37px,4.5vw,59px);font-weight:790;line-height:1.14;letter-spacing:-1.5px;margin:0}
+.cabecera h1 em{color:var(--menta);font-style:normal}
+.entradilla{max-width:675px;font-size:16px;color:#d4e4eb;margin:20px 0 24px}
+.cabecera__acciones{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:13px;font-size:12px;letter-spacing:.3px;font-weight:800;min-height:45px;padding:12px 19px;border-radius:7px}
+.boton--claro{background:var(--menta);color:var(--azul-noche)}
+.boton--claro:hover{background:#96eadb;text-decoration:none}
+.enlace-claro{color:#f1f8fa;font-weight:700;font-size:12px;text-decoration:underline;text-underline-offset:5px}
+.pie-cabecera{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid #ffffff26;margin-top:38px;padding-top:17px;color:#b9d5df;font-size:10.5px}
+.cabecera__visual{position:absolute;left:68%;top:72px;width:410px;height:410px;opacity:.73;pointer-events:none}
+.orbita{position:absolute;border:1px solid #b0ebd74f;border-radius:50%;transform:translate(-50%,-50%);left:50%;top:47%}
+.orbita--uno{width:355px;height:355px}
+.orbita--dos{width:255px;height:255px;border-style:dashed;transform:translate(-50%,-50%) rotate(15deg)}
+.orbita--tres{width:160px;height:160px;background:radial-gradient(circle,#51b3a433,transparent);border-color:#85ead58b}
+.visual__centro{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:65px;letter-spacing:-6px;font-weight:800;color:#e4fffb}
+.visual__centro span{color:var(--menta)}
+.visual__etiqueta{position:absolute;left:13%;bottom:11%;font-size:11px;letter-spacing:1px;color:#dff7f4}
+/* Los bloques de la ficha y de resultados organizan la información en espacios claros. */
+.introduccion{padding-top:55px;padding-bottom:30px}
+.titulos{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:25px}
+.titulos>div{max-width:700px}
+.eyebrow--azul{color:#178c9a;margin:0 0 10px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.23;letter-spacing:-.7px;color:var(--azul);margin:0 0 13px}
+.titulos p:not(.eyebrow),.simulador__texto>p:not(.eyebrow){margin:0;color:#60727f;font-size:14px}
+.enlace-linea{white-space:nowrap;border-bottom:1px solid #127e87;font-size:12px;font-weight:800;padding-bottom:4px;color:#147f8a}
+.aviso{display:flex;gap:13px;background:#fff9e9;border:1px solid #f1dfac;border-left:4px solid #edbb5a;border-radius:8px;padding:15px 18px;color:#654f24;margin-top:30px;font-size:13px}
+.aviso__icono{background:#e9b54c;color:#392b12;border-radius:50%;height:22px;width:22px;display:grid;place-items:center;flex:0 0 22px;font-weight:800}
+.aviso p{margin:3px 0 0;color:#715f3b}
+.resultados{padding-top:30px;padding-bottom:65px}
+.titulos--compactos{margin-bottom:20px}
+.etiqueta-sello{font-size:10px;font-weight:750;letter-spacing:1.2px;color:#648696;background:#eaf1f3;padding:7px 10px;border-radius:40px}
+.tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tarjeta{border:1px solid var(--borde);border-radius:10px;background:#fff;padding:21px 19px;min-height:158px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.tarjeta--principal{background:#14394d;color:#fff;border-color:#14394d}
+.tarjeta__etiqueta{font-size:12px;font-weight:650;color:#617581;display:block}
+.tarjeta--principal .tarjeta__etiqueta{color:#b4e0dc}
+.tarjeta__numero{font-size:30px;font-weight:850;letter-spacing:-1px;margin:14px 0 6px;white-space:nowrap}
+.tarjeta__numero small{font-size:12px;letter-spacing:0}
+.tarjeta__nota{font-size:11px;color:#73838d}
+.tarjeta--principal .tarjeta__nota{color:#c6e5e8}
+.tarjeta__marca{position:absolute;right:9px;bottom:5px;font-size:92px;opacity:.07}
+.ficha-producto{background:#f8fafb;border:1px solid #e0e8ed;padding:24px;margin-top:20px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ficha-producto__eyebrow{font-size:10px;letter-spacing:1.5px;color:#218f93;font-weight:800}
+.ficha-producto h3{margin:5px 0 5px;font-size:17px;color:var(--azul)}
+.ficha-producto p{margin:0;font-size:12px;color:#71818d}
+.boton--borde{border:1px solid #a8c5cd;color:#156b77;white-space:nowrap;background:transparent}
+.boton--borde:hover{text-decoration:none;background:#e6f3f4}
+/* Las barras comparan mediciones reales sin incorporar bibliotecas de terceros. */
+.seccion-suave{background:#f0f5f7;padding:65px 0 70px}
+.cambio-metrica{display:flex;background:#dce9ed;border-radius:8px;padding:3px;align-self:end;gap:2px}
+.cambio-metrica__boton{border:0;background:transparent;color:#476676;font-weight:700;font-size:12px;padding:10px 15px;border-radius:6px}
+.cambio-metrica__boton.activo{background:white;color:var(--azul);box-shadow:0 2px 7px #1d465422}
+.panel-grafico{background:white;border:1px solid var(--borde);padding:29px 33px 20px;border-radius:12px;box-shadow:var(--sombra)}
+.panel-grafico__encabezado{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#244b60;margin-bottom:29px}
+.panel-grafico__fuente{font-size:11px;color:#8497a0;font-weight:500}
+.grafico{display:grid;gap:20px}
+.grafico__fila{display:grid;grid-template-columns:122px minmax(0,1fr) 70px;gap:15px;align-items:center}
+.grafico__nombre{font-size:12px;color:#344b5d}
+.grafico__pista{height:27px;background:#ecf2f4;border-radius:5px;overflow:hidden}
+.grafico__barra{height:100%;border-radius:5px;min-width:1px;transition:width .35s ease}
+.grafico__barra--beautifulsoup{background:#167f9c}
+.grafico__barra--selenium{background:#1db7a8}
+.grafico__barra--scrapy{background:#e8b45b}
+.grafico__valor{text-align:right;font-weight:800;color:#314c5d;font-size:13px;white-space:nowrap}
+.panel-grafico__lectura{background:#f6faf9;border-left:3px solid #35b69c;padding:12px 17px;font-size:12px;color:#617581;margin-top:29px}
+.descargas{border-top:1px solid #ebf0f2;padding-top:17px;display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+.descargas a{color:#147d8a;font-size:12px;font-weight:750}
+/* El simulador trabaja con números locales, claramente diferenciados de la fuente. */
+.simulador{padding-top:74px;padding-bottom:75px;display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.simulador__texto>p{max-width:610px}
+.control{margin-top:30px;max-width:470px}
+.control label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#27495d;margin-bottom:12px}
+.control input{width:100%;accent-color:#198e9b;cursor:pointer}
+.control__extremos{display:flex;justify-content:space-between;font-size:11px;color:#8597a1}
+.nota-pequena{margin-top:10px!important;font-size:11px!important;color:#81909a!important}
+.simulador__resultado{background:#12394e;padding:35px;border-radius:13px;color:white;box-shadow:0 16px 35px #1a3e4f2c;display:grid;gap:12px}
+.simulador__resultado>span:first-child{color:#93d9d5;font-weight:800;letter-spacing:1.6px;font-size:11px}
+.simulador__resultado strong{font-size:clamp(25px,3vw,39px);letter-spacing:-1px}
+.simulador__detalle{color:#d6e7e8;font-size:13px}
+.simulador__comparacion{border-top:1px solid #ffffff38;padding-top:17px;margin-top:8px;color:#c4dfe1;font-size:12px}
+.simulador__comparacion b{color:white}
+/* La línea de proceso explica el papel de cada etapa del pipeline CI/CD. */
+.seccion-proceso{background:#0f3046;padding:65px 0 66px;color:white}
+.seccion-proceso h2{color:#fff}
+.seccion-proceso .titulos p:not(.eyebrow){color:#b9d3dc}
+.flujo{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:37px 0 20px}
+.flujo li{position:relative;border:1px solid #4c73833b;background:#ffffff08;border-radius:8px;padding:22px 19px}
+.flujo li>span{display:inline-grid;place-items:center;color:#0d3243;background:#92e0cf;border-radius:50%;height:34px;width:34px;font-size:12px;font-weight:850}
+.flujo h3{font-size:14px;margin:17px 0 5px}
+.flujo p{font-size:12px;color:#b9d0d9;margin:0}
+.nota-proceso{font-size:11px;color:#b4d1da;margin-top:20px}
+.pie{background:#071e30;color:#c0d9e2;padding:29px 0}
+.pie__interior{display:flex;justify-content:space-between;gap:20px}
+.pie strong{font-size:13px;color:white;letter-spacing:1px}
+.pie p{font-size:11px;line-height:1.6;margin:7px 0 0}
+.pie__links{display:flex;gap:21px;align-items:start;flex-wrap:wrap;font-size:11px;font-weight:750}
+/* Las reglas responsivas conservan legibilidad en pantallas medianas y móviles. */
+@media(max-width:1050px){.cabecera__visual{left:77%;opacity:.2}.tarjetas{grid-template-columns:repeat(2,1fr)}.simulador{gap:30px}.flujo{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.contenedor{padding-left:20px;padding-right:20px}.cinta-superior{padding:0 20px;height:auto;min-height:38px;flex-wrap:wrap;font-size:8px}.cinta-superior>span:last-child{display:none}.cabecera__contenido{padding:20px 20px 25px}.estado{position:static;margin-top:20px}.eyebrow{margin-top:34px}.cabecera{min-height:auto}.cabecera h1{font-size:38px}.cabecera__visual{display:none}.pie-cabecera{gap:9px}.titulos{display:block}.enlace-linea{display:inline-block;margin-top:18px}.tarjetas{grid-template-columns:1fr 1fr;gap:10px}.tarjeta{padding:16px 13px;min-height:142px}.tarjeta__numero{font-size:23px}.tarjeta__etiqueta{font-size:11px}.ficha-producto{display:block}.ficha-producto .boton{margin-top:15px}.cambio-metrica{margin-top:20px;width:max-content}.panel-grafico{padding:21px 15px}.panel-grafico__encabezado{display:block}.panel-grafico__fuente{display:block;margin-top:5px}.grafico__fila{grid-template-columns:95px minmax(0,1fr) 60px;gap:9px}.grafico__nombre{font-size:10px}.grafico__valor{font-size:11px}.simulador{display:block;padding-top:55px;padding-bottom:55px}.simulador__resultado{margin-top:24px;padding:26px}.flujo{grid-template-columns:1fr 1fr}.pie__interior{display:block}.pie__links{margin-top:20px}.etiqueta-sello{display:inline-block;margin-bottom:15px}}
+@media(max-width:390px){.tarjetas{grid-template-columns:1fr}.flujo{grid-template-columns:1fr}.cabecera h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grafico__barra{transition:none}}
