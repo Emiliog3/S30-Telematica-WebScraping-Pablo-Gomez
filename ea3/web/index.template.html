@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidencia 3 de Programación para Análisis de Datos: web interactiva, comparación de scraping y despliegue CI/CD.">
+  <meta name="color-scheme" content="light">
+  <title>Observatorio Archer C64 · Analítica y DevOps · IU Digital</title>
+  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido principal</a>
+  <div class="cinta-superior"><span>IU DIGITAL <span aria-hidden="true">/</span> INGENIERÍA DE SOFTWARE Y DATOS</span><span>EA3 · PROGRAMACIÓN PARA ANÁLISIS DE DATOS</span></div>
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <div class="marca"><span class="marca__simbolo" aria-hidden="true">◈</span><span>OBSERVATORIO <strong>C64</strong></span></div>
+      <div class="estado"><span class="estado__punto" aria-hidden="true"></span> Aplicación académica reproducible</div>
+      <p class="eyebrow">DATOS, DESARROLLO Y AUTOMATIZACIÓN</p>
+      <h1>De la extracción de datos <em>a una aplicación en la nube.</em></h1>
+      <p class="entradilla">Un caso de estudio que conecta web scraping, control de versiones y despliegue continuo, utilizando la misma evidencia técnica desde la primera unidad.</p>
+      <div class="cabecera__acciones"><a class="boton boton--claro" href="#resultados">Explorar resultados <span aria-hidden="true">↗</span></a><a class="enlace-claro" href="datos/registro.json" download>Descargar datos JSON</a></div>
+      <div class="pie-cabecera"><span>Autor: Pablo Emilio Gómez Gómez</span><span>Docente: Andrés Felipe Palacio</span><span>Fecha de referencia: 25/10/2026</span></div>
+    </div>
+    <div class="cabecera__visual" aria-hidden="true"><div class="orbita orbita--uno"></div><div class="orbita orbita--dos"></div><div class="orbita orbita--tres"></div><span class="visual__centro">EA<span>03</span></span><div class="visual__etiqueta">PYTHON · GITHUB ACTIONS · PAGES</div></div>
+  </header>
+
+  <main id="principal">
+    <section class="contenedor introduccion" aria-labelledby="titulo-caso">
+      <div class="titulos"><div><p class="eyebrow eyebrow--azul">01 / CONTINUIDAD DEL PROYECTO</p><h2 id="titulo-caso">Un producto, tres métodos de extracción.</h2><p>Retomamos el router <strong>TP-Link Archer C64</strong> de la EA1, validamos su captura académica en Python y publicamos una lectura reproducible de los resultados.</p></div><a class="enlace-linea" href="https://github.com/Emiliog3/S30-Telematica-WebScraping-Pablo-Gomez" target="_blank" rel="noopener noreferrer">Repositorio de referencia <span aria-hidden="true">↗</span></a></div>
+      <div class="aviso" role="note"><span class="aviso__icono" aria-hidden="true">i</span><div><strong>Importante: referencia histórica, no cotización actual.</strong><p>Los valores proceden de un HTML académico fechado el 25 de octubre de 2026 y de mediciones registradas el 26 de octubre. Esta aplicación no realiza scraping en vivo ni ofrece precios vigentes de Mercado Libre.</p></div></div>
+    </section>
+
+    <section id="resultados" class="contenedor resultados" aria-labelledby="titulo-resultados">
+      <div class="titulos titulos--compactos"><div><p class="eyebrow eyebrow--azul">02 / REGISTRO ESTRUCTURADO</p><h2 id="titulo-resultados">Los ocho campos, a la vista.</h2></div><span class="etiqueta-sello">FUENTE ACADÉMICA · 2026</span></div>
+      <div class="tarjetas">
+        <article class="tarjeta tarjeta--principal"><span class="tarjeta__etiqueta">Precio histórico de referencia</span><p class="tarjeta__numero">$ __PRECIO__ <small>COP</small></p><span class="tarjeta__nota">Corte del 25 de octubre de 2026</span><span class="tarjeta__marca" aria-hidden="true">$</span></article>
+        <article class="tarjeta"><span class="tarjeta__etiqueta">Calificación histórica</span><p class="tarjeta__numero">__CALIFICACION__ <small>/ 5</small></p><span class="tarjeta__nota">Calificación de la publicación</span></article>
+        <article class="tarjeta"><span class="tarjeta__etiqueta">Opiniones documentadas</span><p class="tarjeta__numero">__OPINIONES__</p><span class="tarjeta__nota">Conteo del corte académico</span></article>
+        <article class="tarjeta"><span class="tarjeta__etiqueta">Ventas mínimas reportadas</span><p class="tarjeta__numero">+ __VENTAS__</p><span class="tarjeta__nota">Valor mínimo indicado en la muestra</span></article>
+      </div>
+      <div class="ficha-producto"><div><span class="ficha-producto__eyebrow">FICHA DEL PRODUCTO</span><h3>__PRODUCTO__</h3><p>Marca: TP-Link <span aria-hidden="true">·</span> Modelo: Archer C64 <span aria-hidden="true">·</span> Moneda: COP</p></div><a href="datos/producto.csv" class="boton boton--borde" download>Descargar ficha CSV <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section id="comparacion" class="seccion-suave" aria-labelledby="titulo-comparacion">
+      <div class="contenedor"><div class="titulos"><div><p class="eyebrow eyebrow--azul">03 / RESULTADOS DE LA EA1</p><h2 id="titulo-comparacion">Tres herramientas. Una misma fuente.</h2><p>Las cifras permiten comparar la ejecución histórica sobre un respaldo académico. No describen velocidades universales ni extracciones en vivo.</p></div><div class="cambio-metrica" role="group" aria-label="Métrica que se representa"><button id="boton-completitud" class="cambio-metrica__boton activo" type="button" aria-pressed="true">Completitud</button><button id="boton-tiempo" class="cambio-metrica__boton" type="button" aria-pressed="false">Tiempo</button></div></div>
+        <div class="panel-grafico"><div class="panel-grafico__encabezado"><span id="titulo-metrica">Porcentaje de campos recuperados</span><span class="panel-grafico__fuente">Mediciones del 26/10/2026</span></div><div id="grafico" class="grafico" aria-live="polite"><p>La comparación interactiva se mostrará al habilitar JavaScript. Las mediciones están disponibles en el CSV.</p></div><div id="lectura-grafico" class="panel-grafico__lectura" aria-live="polite"></div><div class="descargas"><a href="datos/metricas.csv" download>Descargar mediciones CSV <span aria-hidden="true">↓</span></a><a href="datos/registro.json" download>Ver registro JSON <span aria-hidden="true">↓</span></a></div></div>
+      </div>
+    </section>
+
+    <section class="contenedor simulador" aria-labelledby="titulo-simulador"><div class="simulador__texto"><p class="eyebrow eyebrow--azul">04 / INTERACCIÓN EN EL NAVEGADOR</p><h2 id="titulo-simulador">Un escenario de descuento, sin cambiar el dato original.</h2><p>Prueba cómo variaría el precio de referencia con un porcentaje hipotético. Este cálculo es una simulación local, no una oferta comercial ni una predicción.</p><div class="control"><label for="descuento">Descuento hipotético: <strong id="descuento-etiqueta">10 %</strong></label><input id="descuento" type="range" min="0" max="40" value="10" step="1" aria-describedby="nota-simulacion"><div class="control__extremos"><span>0 %</span><span>40 %</span></div></div><p id="nota-simulacion" class="nota-pequena">La fórmula utilizada es: precio histórico × (1 − descuento / 100).</p></div><div class="simulador__resultado"><span>PRECIO HIPOTÉTICO</span><strong id="resultado-simulacion" aria-live="polite">$ 101.057 COP</strong><span class="simulador__detalle" id="ahorro-simulacion">Ahorro simulado: $ 11.228 COP</span><div class="simulador__comparacion">Referencia histórica: <b>$ __PRECIO__ COP</b></div></div></section>
+
+    <section class="seccion-proceso" aria-labelledby="titulo-proceso"><div class="contenedor"><div class="titulos titulos--compactos"><div><p class="eyebrow">05 / DEVOPS Y TRAZABILIDAD</p><h2 id="titulo-proceso">Del commit al despliegue.</h2><p>Un pipeline reproduce pruebas y construcción de forma automática; la publicación se realiza únicamente desde la rama principal y después de superar los controles.</p></div></div><ol class="flujo"><li><span>01</span><h3>Control de versiones</h3><p>Rama, commits descriptivos y pull request.</p></li><li><span>02</span><h3>Integración continua</h3><p>Instalación, sintaxis y pruebas unitarias.</p></li><li><span>03</span><h3>Construcción</h3><p>Validación y generación de HTML, CSV y JSON.</p></li><li><span>04</span><h3>Entrega continua</h3><p>Publicación en GitHub Pages desde <code>main</code>.</p></li></ol><p class="nota-proceso">Los resultados reales de cada ejecución deben comprobarse en la pestaña <strong>Actions</strong> del repositorio; esta web no inventa estados de despliegue.</p></div></section>
+  </main>
+
+  <footer class="pie"><div class="contenedor pie__interior"><div><strong>OBSERVATORIO C64 · EA3</strong><p>Programación para Análisis de Datos · IU Digital<br>Pablo Emilio Gómez Gómez · Andrés Felipe Palacio</p></div><div class="pie__links"><a href="https://github.com/Emiliog3/S30-Telematica-WebScraping-Pablo-Gomez" target="_blank" rel="noopener noreferrer">Código fuente</a><a href="datos/registro.json" download>Datos estructurados</a><a href="#principal">Volver arriba ↑</a></div></div></footer>
+  <script>window.EA3_DATOS = __DATOS_EA3__;</script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

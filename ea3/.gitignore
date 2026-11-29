@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+*.log
+
+# Ruta del intérprete de la computadora de cada estudiante
+.vscode/settings.json
